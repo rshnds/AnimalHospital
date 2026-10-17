@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Furever Friends Emergency Animal Hospital</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-logo">
+            🐾 Furever <span>Friends</span>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-1">
+            <a href="#home"        class="nav-link active">Home</a>
+            <a href="#services"    class="nav-link">Services</a>
+            <a href="#doctors"     class="nav-link">Doctors</a>
+            <a href="#appointment" class="nav-link">Appointment</a>
+            <a href="#contact"     class="nav-link">Contact</a>
+        </div>
+        
+        <a href="#appointment" class="btn-primary text-sm hidden md:inline-flex">
+            Book Now →
+        </a>
+    </nav>
+    
+    
+    <!-- ============================================================
+    HERO SECTION
+    ============================================================ -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Text -->
+                <div class="animate-fade-in-up">
+                    <div class="hero-badge">
+                        🏥 Cebu's Trusted Emergency Vet
+                    </div>
+                    
+                    <h1 class="section-title mb-4">
+                        Where Every Paw<br />
+                        <span style="color: var(--clr-green-dark);">Finds Care.</span>
+                    </h1>
+                    
+                    <p class="section-subtitle mb-6">
+                        Furever Friends Emergency Animal Hospital provides compassionate,
+                        round-the-clock veterinary care for dogs and cats in Cebu City.
+                    </p>
+                    
+                    <!-- Emergency tags rendered from EMERGENCY_TAGS array -->
+                    <div class="flex flex-wrap gap-2 mb-8" id="emergency-tags-container">
+                        <!-- Populated by JS -->
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#appointment" class="btn-primary">
+                            Book Appointment →
+                        </a>
+                        <a href="#services" class="btn-secondary">
+                            Our Services
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right: Info Card -->
+                <div class="animate-float">
+                    <div class="card p-6">
+                        <p class="section-label">Operating Hours</p>
+                        <h3 class="text-xl font-bold mb-4" style="font-family:'Poppins',sans-serif;">
+                            We're Open When You Need Us
+                        </h3>
+                        
+                        <div class="space-y-3" id="hours-container">
+                            <!-- Populated by JS from OPERATING_HOURS -->
+                        </div>
+                        
+                        <div class="mt-6 pt-4" style="border-top:1px solid #e5e7eb;">
+                            <p class="text-sm" style="color:var(--clr-text-mid);">
+                                📍 <span id="address-display"></span>
+                            </p>
+                            <p class="text-sm mt-1" style="color:var(--clr-text-mid);">
+                                📞 <span id="phone-display"></span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    
+    <!-- ============================================================
+    SERVICES SECTION
+    ============================================================ -->
+    <section class="section section-alt" id="services">
+        <div class="container">
+            
+            <!-- Header -->
+            <div class="text-center mb-10">
+                <p class="section-label">What We Offer</p>
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-subtitle mx-auto">
+                    From routine check-ups to emergency surgery — we've got your
+                    furry family member covered.
+                </p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8" id="service-filters">
+                <!-- Populated by JS from PET_CATEGORIES -->
+            </div>
+            
+            <!-- Result Label -->
+            <p class="text-center text-sm mb-6" style="color:var(--clr-text-light);"
+            id="service-result-label"></p>
+            
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger"
+            id="services-grid">
+            <!-- Populated by JS -->
+        </div>
+        
+    </div>
+</section>
+
+
+<!-- ============================================================
+DOCTORS SECTION
+============================================================ -->
+<section class="section" id="doctors">
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <p class="section-label">Meet the Team</p>
+            <h2 class="section-title">Our Doctors</h2>
+            <p class="section-subtitle mx-auto">
+                Experienced, compassionate veterinarians dedicated to your
+                pet's health and well-being.
+            </p>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="max-w-md mx-auto mb-4">
+            <div class="search-input-wrapper">
+                <span class="search-icon">🔍</span>
+                <input
+                type="text"
+                class="form-input"
+                id="doctor-search"
+                placeholder="Search by name, role, or specialty…"
+                />
+            </div>
+        </div>
+        
+        <!-- Result Label -->
+        <p class="text-center text-sm mb-8" style="color:var(--clr-text-light);"
+        id="doctor-result-label"></p>
+        
+        <!-- Doctors Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 stagger"
+        id="doctors-grid">
+        <!-- Populated by JS -->
+    </div>
+    
+</div>
+</section>
+
+
+<!-- ============================================================
+APPOINTMENT SECTION
+============================================================ -->
+<section class="section section-amber" id="appointment">
+    <div class="container">
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+            
+            <!-- Left: Form -->
+            <div>
+                <p class="section-label">Book a Visit</p>
+                <h2 class="section-title">Make an Appointment</h2>
+                <p class="section-subtitle mb-8">
+                    Fill out the form and we'll confirm your slot.
+                    Walk-ins are always welcome for emergencies.
+                </p>
+                
+                <div class="card p-6">
+                    <!-- Error List -->
+                    <div id="form-errors" class="hidden mb-4 p-4 rounded-xl"
+                    style="background:#fef2f2; border:1px solid #fecaca;">
+                    <p class="font-semibold text-sm mb-2" style="color:#dc2626;">
+                        Please fix the following:
+                    </p>
+                    <ul id="error-list" class="list-disc list-inside text-sm"
+                    style="color:#dc2626;"></ul>
+                </div>
+                
+                <!-- Form Fields -->
+                <div class="grid gap-5">
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="owner-name">Owner's Name</label>
+                        <input type="text" id="owner-name" class="form-input"
+                        placeholder="e.g. Juan dela Cruz" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="pet-name">Pet's Name</label>
+                        <input type="text" id="pet-name" class="form-input"
+                        placeholder="e.g. Buddy" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="service-select">Service</label>
+                        <select id="service-select" class="form-select">
+                            <option value="">— Select a service —</option>
+                            <!-- Populated by JS from SERVICES array -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="doctor-select">Doctor</label>
+                        <select id="doctor-select" class="form-select">
+                            <option value="">— Select a doctor —</option>
+                            <!-- Populated by JS from ALL_DOCTORS -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="apt-date">Preferred Date</label>
+                        <input type="date" id="apt-date" class="form-input" />
+                    </div>
+                    
+                    <button class="btn-primary w-full justify-center"
+                    id="book-btn">
+                    Confirm Appointment →
+                </button>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right: Confirmation + Appointments List -->
+    <div>
+        <!-- Confirmation Card (hidden until booking) -->
+        <div id="confirmation-wrapper" class="hidden mb-6">
+            <div class="confirmation-card">
+                <p class="ref-number mb-1">Booking Confirmation</p>
+                <p class="text-2xl font-bold mb-4" id="conf-ref"></p>
+                
+                <div id="confirmation-rows"></div>
+                
+                <div class="mt-4 pt-4"
+                style="border-top:1px solid rgba(255,255,255,0.15);">
+                <button class="btn-primary w-full justify-center"
+                id="cancel-btn"
+                style="background:rgba(255,255,255,0.15);">
+                Cancel This Appointment
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- All Appointments List -->
+<div>
+    <h3 class="font-bold text-lg mb-4"
+    style="font-family:'Poppins',sans-serif;">
+    Session Appointments
+    <span class="text-sm font-normal ml-1"
+    style="color:var(--clr-text-light);"
+    id="apt-count-label"></span>
+</h3>
+<div id="appointments-list">
+    <div class="empty-state">
+        <div class="empty-state-icon">📋</div>
+        <p>No appointments booked yet.</p>
+    </div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ============================================================
+CONTACT SECTION
+============================================================ -->
+<section class="section" id="contact">
+    <div class="container">
+        <div class="text-center mb-10">
+            <p class="section-label">Get In Touch</p>
+            <h2 class="section-title">Contact Us</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+            
+            <div class="card p-6 text-center">
+                <div class="text-4xl mb-3">📍</div>
+                <h4 class="font-bold mb-1"
+                style="font-family:'Poppins',sans-serif;">Address</h4>
+                <p class="text-sm" style="color:var(--clr-text-mid);"
+                id="contact-address"></p>
+            </div>
+            
+            <div class="card p-6 text-center">
+                <div class="text-4xl mb-3">📞</div>
+                <h4 class="font-bold mb-1"
+                style="font-family:'Poppins',sans-serif;">Phone</h4>
+                <p class="text-sm" style="color:var(--clr-text-mid);"
+                id="contact-phone"></p>
+            </div>
+            
+            <div class="card p-6 text-center">
+                <div class="text-4xl mb-3">⏰</div>
+                <h4 class="font-bold mb-1"
+                style="font-family:'Poppins',sans-serif;">Hours</h4>
+                <p class="text-sm" style="color:var(--clr-text-mid);"
+                id="contact-hours"></p>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+FOOTER
+============================================================ -->
+<footer class="footer">
+    <div class="container">
+        <div class="grid md:grid-cols-3 gap-8 mb-6">
+            
+            <div>
+                <div class="footer-logo">🐾 Furever <span>Friends</span></div>
+                <p class="text-sm mt-2" style="color:rgba(255,255,255,0.55);">
+                    Emergency Animal Hospital<br />Cebu City, Philippines
+                </p>
+            </div>
+            
+            <div>
+                <p class="font-semibold text-sm mb-3"
+                style="color:rgba(255,255,255,0.9);">Quick Links</p>
+                <div class="flex flex-col gap-2">
+                    <a href="#services"    class="footer-link">Services</a>
+                    <a href="#doctors"     class="footer-link">Doctors</a>
+                    <a href="#appointment" class="footer-link">Book Appointment</a>
+                    <a href="#contact"     class="footer-link">Contact</a>
+                </div>
+            </div>
+            
+            <div>
+                <p class="font-semibold text-sm mb-3"
+                style="color:rgba(255,255,255,0.9);">Emergency</p>
+                <p class="text-sm" style="color:rgba(255,255,255,0.55);">
+                    Available 24/7 for critical cases.<br />
+                    Walk-ins always welcome.
+                </p>
+                <a href="#appointment" class="btn-primary mt-4 text-sm">
+                    Book Now →
+                </a>
+            </div>
+            
+        </div>
+        
+        <hr class="footer-divider" />
+        <p class="footer-bottom" id="footer-copyright"></p>
+    </div>
+</footer>
+
+
+<!-- ============================================================
+SCRIPTS — load data files first, then features, then init
+============================================================ -->
+<script src="js/data/config.js"></script>
+<script src="js/data/doctors.js"></script>
+<script src="js/data/services.js"></script>
+<script src="js/features/appointment.js"></script>
+<script src="js/features/search.js"></script>
+
+<script>
+    // ==========================================================
+    // INIT — runs after all JS files are loaded
+    // Renders all dynamic content and wires up event listeners
+    // ==========================================================
+    
+    // ----------------------------------------------------------
+    // 1. NAVBAR — scroll behavior + active link tracking
+    // ----------------------------------------------------------
+    const navbar = document.getElementById("navbar");
+    
+    window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 50);
+    });
+    
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("section[id]");
+    
+    window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+            if (window.scrollY >= section.offsetTop - 120) {
+                current = section.getAttribute("id");
+            }
+        });
+        
+        navLinks.forEach((link) => {
+            link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${current}`
+            );
+        });
+    });
+    
+    
+    // ----------------------------------------------------------
+    // 2. HERO — populate from config.js variables
+    // ----------------------------------------------------------
+    document.getElementById("address-display").textContent = ADDRESS;
+    document.getElementById("phone-display").textContent =
+    `${PHONE_PRIMARY} / ${PHONE_SECONDARY}`;
+    
+    // Emergency tags from EMERGENCY_TAGS (new Array())
+    const tagsContainer = document.getElementById("emergency-tags-container");
+    EMERGENCY_TAGS.forEach((tag) => {
+        const span = document.createElement("span");
+        span.className = "emergency-tag";
+        span.innerHTML = `<span class="dot"></span>${tag}`;
+        tagsContainer.appendChild(span);
+    });
+    
+    // Operating hours from OPERATING_HOURS object
+    const hoursContainer = document.getElementById("hours-container");
+    const hoursData = [
+    { label: "Weekdays",  value: OPERATING_HOURS.weekdays },
+    { label: "Weekends",  value: OPERATING_HOURS.weekends },
+    { label: "Emergency", value: OPERATING_HOURS.emergency },
+    ];
+    
+    hoursData.forEach(({ label, value }) => {
+        const row = document.createElement("div");
+        row.className = "flex justify-between items-center py-2"
+        + " border-b border-gray-100";
+        row.innerHTML = `
+            <span class="text-sm" style="color:var(--clr-text-mid);">${label}</span>
+            <span class="font-semibold text-sm"
+                    style="color:var(--clr-green-dark);">${value}</span>
+        `;
+        hoursContainer.appendChild(row);
+    });
+    
+    
+    // ----------------------------------------------------------
+    // 3. SERVICES — render grid + filter buttons
+    // ----------------------------------------------------------
+    const servicesGrid    = document.getElementById("services-grid");
+    const serviceFilters  = document.getElementById("service-filters");
+    const serviceLabel    = document.getElementById("service-result-label");
+    
+    // Arrow function: renders service cards
+    const renderServices = (list) => {
+        servicesGrid.innerHTML = "";
+        
+        if (list.length === 0) {
+            servicesGrid.innerHTML = `
+            <div class="empty-state col-span-3">
+                <div class="empty-state-icon">🔍</div>
+                <p>No services found for this filter.</p>
+            </div>`;
+            return;
+        }
+        
+        list.forEach((svc) => {
+            const card = document.createElement("div");
+            card.className = "card p-6 animate-fade-in-up";
+            card.innerHTML = `
+                <div class="service-card-icon">${svc.icon}</div>
+                <h3 class="font-bold text-lg mb-2"
+                    style="font-family:'Poppins',sans-serif;">${svc.name}</h3>
+                <p class="text-sm mb-4"
+                    style="color:var(--clr-text-mid);">${svc.description}</p>
+                <div class="flex justify-between items-center">
+                    <span class="availability-tag">${svc.category}</span>
+                    <span class="text-xs" style="color:var(--clr-text-light);">
+                    ⏱ ${svc.duration}
+                    </span>
+                </div>
+            `;
+            servicesGrid.appendChild(card);
+        });
+        
+        serviceLabel.textContent = getSearchResultLabel(
+        list, SERVICES.length, "service"
+        );
+    };
+    
+    // Render filter buttons from PET_CATEGORIES (new Array())
+    let activeFilter = "All";
+    PET_CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = `btn-filter ${cat === "All" ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+            activeFilter = cat;
+            document.querySelectorAll(".btn-filter").forEach((b) =>
+            b.classList.remove("active")
+            );
+            btn.classList.add("active");
+            renderServices(filterServicesByPet(cat));
+        });
+        serviceFilters.appendChild(btn);
+    });
+    
+    renderServices(SERVICES); // initial render
+    
+    
+    // ----------------------------------------------------------
+    // 4. DOCTORS — render grid + search
+    // ----------------------------------------------------------
+    const doctorsGrid  = document.getElementById("doctors-grid");
+    const doctorLabel  = document.getElementById("doctor-result-label");
+    const searchInput  = document.getElementById("doctor-search");
+    
+    // Arrow function: renders doctor cards
+    const renderDoctors = (list) => {
+        doctorsGrid.innerHTML = "";
+        
+        if (hasNoResults(list)) {
+            doctorsGrid.innerHTML = `
+            <div class="empty-state col-span-4">
+                <div class="empty-state-icon">👨‍⚕️</div>
+                <p>No doctors matched "<strong>${lastSearchQuery}</strong>".</p>
+            </div>`;
+            return;
+        }
+        
+        const query = lastSearchQuery;
+        
+        list.forEach((doc) => {
+            const card = document.createElement("div");
+            card.className = "card animate-fade-in-up";
+            
+            // Availability string — uses class method if available
+            const availStr = typeof doc.getAvailability === "function"
+            ? doc.getAvailability()
+            : doc.available.join(", ");
+            
+            card.innerHTML = `
+                <div class="doctor-card-img-placeholder">🐾</div>
+                    <div class="p-4">
+                        <h3 class="font-bold mb-1"
+                            style="font-family:'Poppins',sans-serif; font-size:0.95rem;"
+                            >${highlightMatch(doc.name, query)}</h3>
+                        <p class="text-xs mb-2"
+                            style="color:var(--clr-amber-dark); font-weight:600;">
+                            ${highlightMatch(doc.role, query)}
+                        </p>
+                        <p class="text-xs mb-3"
+                            style="color:var(--clr-text-mid);">${doc.bio}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="availability-tag">
+                            ${doc.experience}
+                            </span>
+                            <span class="text-xs" style="color:var(--clr-text-light);">
+                            📅 ${availStr.split(",")[0]}…
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            doctorsGrid.appendChild(card);
+        });
+        
+        doctorLabel.textContent = getSearchResultLabel(
+        list, ALL_DOCTORS.length, "doctor"
+        );
+    };
+    
+    // Wire up debounced search
+    searchInput.addEventListener("input", (e) => {
+        const results = searchDoctors(e.target.value);
+        renderDoctors(results);
+    });
+    
+    renderDoctors(ALL_DOCTORS); // initial render
+    
+    
+    // ----------------------------------------------------------
+    // 5. APPOINTMENT FORM — populate selects + booking logic
+    // ----------------------------------------------------------
+    const serviceSelect = document.getElementById("service-select");
+    const doctorSelect  = document.getElementById("doctor-select");
+    
+    // Populate service dropdown from SERVICES array
+    SERVICES.forEach((svc) => {
+        const opt = document.createElement("option");
+        opt.value = svc.name;
+        opt.textContent = svc.name;
+        serviceSelect.appendChild(opt);
+    });
+    
+    // Populate doctor dropdown from ALL_DOCTORS array
+    ALL_DOCTORS.forEach((doc) => {
+        const opt = document.createElement("option");
+        opt.value = doc.name;
+        opt.textContent = doc.name;
+        doctorSelect.appendChild(opt);
+    });
+    
+    // Set min date to today
+    const aptDate = document.getElementById("apt-date");
+    aptDate.min = new Date().toISOString().split("T")[0];
+    
+    // Book button handler
+    const bookBtn = document.getElementById("book-btn");
+    const formErrors = document.getElementById("form-errors");
+    const errorList  = document.getElementById("error-list");
+    const confirmWrapper = document.getElementById("confirmation-wrapper");
+    const confRef        = document.getElementById("conf-ref");
+    const confirmRows    = document.getElementById("confirmation-rows");
+    const cancelBtn      = document.getElementById("cancel-btn");
+    const aptCountLabel  = document.getElementById("apt-count-label");
+    const appointmentsList = document.getElementById("appointments-list");
+    
+    let lastBookedId = null;
+    
+    // Arrow function: renders the appointments list below the form
+    const renderAppointmentsList = () => {
+        const all = getAllAppointments();
+        aptCountLabel.textContent = `(${all.length})`;
+        
+        if (all.length === 0) {
+            appointmentsList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">📋</div>
+                <p>No appointments booked yet.</p>
+            </div>`;
+            return;
+        }
+        
+        appointmentsList.innerHTML = "";
+        [...all].reverse().forEach((apt) => {
+            const item = document.createElement("div");
+            item.className = "card p-4 mb-3";
+            item.innerHTML = `
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="font-semibold text-sm"
+                            style="font-family:'Poppins',sans-serif;">
+                            ${apt.petName}
+                                <span class="text-xs font-normal ml-1"
+                                        style="color:var(--clr-text-light);">
+                                    · ${apt.ownerName}
+                                </span>
+                        </p>
+                        <p class="text-xs mt-0.5"
+                            style="color:var(--clr-text-mid);">
+                            ${apt.service} · ${apt.doctor}
+                        </p>
+                        <p class="text-xs mt-0.5"
+                            style="color:var(--clr-text-light);">
+                            ${formatDate(apt.date)}
+                        </p>
+                    </div>
+                    <span class="status-badge ${apt.status.toLowerCase()}">
+                        ${apt.status}
+                    </span>
+                </div>
+            `;
+            appointmentsList.appendChild(item);
+        });
+    };
+    
+    bookBtn.addEventListener("click", () => {
+        const name    = document.getElementById("owner-name").value;
+        const petName = document.getElementById("pet-name").value;
+        const service = serviceSelect.value;
+        const doctor  = doctorSelect.value;
+        const date    = aptDate.value;
+        
+        const result = bookAppointment(name, petName, service, date, doctor);
+        
+        if (!result.success) {
+            // Show errors
+            formErrors.classList.remove("hidden");
+            errorList.innerHTML = result.errors
+            .map((e) => `<li>${e}</li>`)
+            .join("");
+            confirmWrapper.classList.add("hidden");
+            return;
+        }
+        
+        // Hide errors, show confirmation
+        formErrors.classList.add("hidden");
+        
+        const apt = result.appointment;
+        lastBookedId = apt.id;
+        
+        confRef.textContent = apt.id;
+        
+        const rows = [
+        { label: "Owner",   value: apt.ownerName },
+        { label: "Pet",     value: apt.petName },
+        { label: "Service", value: apt.service },
+        { label: "Doctor",  value: apt.doctor },
+        { label: "Date",    value: formatDate(apt.date) },
+        { label: "Status",  value: `<span class="status-badge confirmed">${apt.status}</span>` },
+        ];
+        
+        confirmRows.innerHTML = rows
+        .map(
+        ({ label, value }) => `
+            <div class="confirmation-row">
+                <span class="label">${label}</span>
+                <span class="value">${value}</span>
+            </div>`
+        )
+        .join("");
+        
+        confirmWrapper.classList.remove("hidden");
+        confirmWrapper.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        
+        // Reset form
+        document.getElementById("owner-name").value = "";
+        document.getElementById("pet-name").value   = "";
+        serviceSelect.value = "";
+        doctorSelect.value  = "";
+        aptDate.value       = "";
+        
+        renderAppointmentsList();
+    });
+    
+    // Cancel button handler
+    cancelBtn.addEventListener("click", () => {
+        if (!lastBookedId) return;
+        
+        const result = cancelAppointment(lastBookedId);
+        if (result.success) {
+            // Update status badge in confirmation card
+            const statusSpan = confirmRows.querySelector(".status-badge");
+            if (statusSpan) {
+                statusSpan.className = "status-badge cancelled";
+                statusSpan.textContent = "Cancelled";
+            }
+            renderAppointmentsList();
+        }
+    });
+    
+    
+    // ----------------------------------------------------------
+    // 6. CONTACT SECTION — from config.js
+    // ----------------------------------------------------------
+    document.getElementById("contact-address").textContent = ADDRESS;
+    document.getElementById("contact-phone").textContent =
+    `${PHONE_PRIMARY} / ${PHONE_SECONDARY}`;
+    document.getElementById("contact-hours").innerHTML =
+    `Weekdays: ${OPERATING_HOURS.weekdays}<br/>
+        Weekends: ${OPERATING_HOURS.weekends}<br/>
+        Emergency: ${OPERATING_HOURS.emergency}`;
+    
+    
+    // ----------------------------------------------------------
+    // 7. FOOTER — copyright from config.js
+    // ----------------------------------------------------------
+    document.getElementById("footer-copyright").textContent =
+    `© ${new Date().getFullYear()} ${HOSPITAL_NAME}. All rights reserved.`;
+    
+</script>
+</body>
+</html>
