@@ -17,8 +17,9 @@
     NAVBAR
     ============================================================ -->
     <nav class="navbar" id="navbar">
-        <div class="navbar-logo">
-            🐾 Furever <span>Friends</span>
+        <div class="navbar-logo" style="display:flex; align-items:center; gap:0.5rem;">
+            <img src="assets/icons/paw.png" alt="paw" width="48" height="48" />
+            Furever <span>Friends</span>
         </div>
         
         <div class="hidden md:flex items-center gap-1">
@@ -45,7 +46,8 @@
                 <!-- Left: Text -->
                 <div class="animate-fade-in-up">
                     <div class="hero-badge">
-                        🏥 Cebu's Trusted Emergency Vet
+                        <!-- <img src="assets/icons/emergency.png" alt="emergency" width="16" height="16" /> -->
+                        Cebu's Trusted Emergency Vet
                     </div>
                     
                     <h1 class="section-title mb-4">
@@ -158,12 +160,14 @@ DOCTORS SECTION
         <!-- Search Bar -->
         <div class="max-w-md mx-auto mb-4">
             <div class="search-input-wrapper">
-                <span class="search-icon">🔍</span>
+                <span class="search-icon">
+                    <img src="assets/icons/search.png" alt="search" width="18" height="18" />
+                </span>
                 <input
-                type="text"
-                class="form-input"
-                id="doctor-search"
-                placeholder="Search by name, role, or specialty…"
+                    type="text"
+                    class="form-input"
+                    id="doctor-search"
+                    placeholder="Search by name, role, or specialty…"
                 />
             </div>
         </div>
