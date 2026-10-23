@@ -689,3 +689,35 @@ h5 {
         gap: 0.2rem;
     }
 }
+
+
+
+/* ============================================================
+   SERVICE CARD IMAGE
+   ============================================================ */
+.service-card-img-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.service-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .service-card-img {
+    transform: scale(1.05);
+}
+
+.service-card-img-placeholder {
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(135deg, var(--clr-green-light), var(--clr-amber-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}

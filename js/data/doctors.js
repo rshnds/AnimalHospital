@@ -18,7 +18,7 @@ const chiefVet = {
     specialty: "General Veterinary Medicine",
     available: ["Monday", "Wednesday", "Friday"],
     bio: "Dr. Santos founded Furever Friends with a mission to provide affordable, compassionate emergency care for every pet in Cebu.",
-    image: "assets/images/dr-santos.jpg",
+    image: "assets/images/docmaria.jpg", 
 };
 
 
@@ -59,7 +59,7 @@ const drReyes = new Doctor(
     "Surgery & Orthopedics",
     ["Tuesday", "Thursday", "Saturday"],
     "Dr. Reyes specializes in soft tissue and orthopedic surgery, with over 10 years of surgical experience across Cebu's top animal hospitals.",
-    "assets/images/dr-reyes.jpg"
+    "assets/images/docrafael.jpg"
 );
 
 const drLim = new Doctor(
@@ -70,7 +70,7 @@ const drLim = new Doctor(
     "Emergency & Critical Care",
     ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     "Dr. Lim leads our 24/7 emergency response team, ensuring critical cases receive immediate, life-saving attention at any hour.",
-    "assets/images/dr-lim.jpg"
+    "assets/images/docana.jpg"
 );
 
 const drMendoza = new Doctor(
@@ -81,7 +81,7 @@ const drMendoza = new Doctor(
     "Clinical Pathology & Lab Diagnostics",
     ["Wednesday", "Friday", "Saturday"],
     "Dr. Mendoza oversees all laboratory and diagnostic services, providing accurate results that guide treatment decisions for complex cases.",
-    "assets/images/dr-mendoza.jpg"
+    "assets/images/doccarlo.png"
 );
 
 
