@@ -186,117 +186,91 @@ DOCTORS SECTION
 <!-- ============================================================
 APPOINTMENT SECTION
 ============================================================ -->
+<!-- APPOINTMENT -->
 <section class="section section-amber" id="appointment">
     <div class="container">
-        <div class="grid md:grid-cols-2 gap-12 items-start">
 
-            <!-- Left: Form -->
-            <div class="max-w-md">
-                <p class="section-label">Book a Visit</p>
-                <h2 class="section-title" style="font-size:1.75rem;">Make an Appointment</h2>
-                <p class="section-subtitle mb-4">
-                    Fill out the form and we'll confirm your slot.
-                    Walk-ins are always welcome for emergencies.
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <p class="section-label">Book a Visit</p>
+            <h2 class="section-title">Make an Appointment</h2>
+            <p class="section-subtitle mx-auto">
+                Fill out the form and we'll confirm your slot.
+                Walk-ins are always welcome for emergencies.
+            </p>
+        </div>
+
+        <!-- Form — centered -->
+        <div class="max-w-md mx-auto">
+
+            <!-- Error List -->
+            <div id="form-errors" class="hidden mb-4 p-4 rounded-xl"
+                style="background:#fef2f2; border:1px solid #fecaca;">
+                <p class="font-semibold text-sm mb-2" style="color:#dc2626;">
+                    Please fix the following:
                 </p>
+                <ul id="error-list" class="list-disc list-inside text-sm"
+                    style="color:#dc2626;"></ul>
+            </div>
 
-                <div class="card p-5">
-                    <!-- Error List -->
-                    <div id="form-errors" class="hidden mb-4 p-4 rounded-xl"
-                            style="background:#fef2f2; border:1px solid #fecaca;">
-                        <p class="font-semibold text-sm mb-2" style="color:#dc2626;">
-                            Please fix the following:
-                        </p>
-                        <ul id="error-list" class="list-disc list-inside text-sm"
-                            style="color:#dc2626;"></ul>
-                    </div>
-
-                    <!-- Form Fields -->
-                    <div class="grid gap-3">
-
-                        <div class="form-group">
-                            <label class="form-label" for="owner-name">Owner's Name</label>
-                            <input type="text" id="owner-name" class="form-input"
-                                    placeholder="e.g. Juan dela Cruz" />
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="pet-name">Pet's Name</label>
-                            <input type="text" id="pet-name" class="form-input"
-                                    placeholder="e.g. Buddy" />
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="service-select">Service</label>
-                            <select id="service-select" class="form-select">
-                                <option value="">— Select a service —</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="doctor-select">Doctor</label>
-                            <select id="doctor-select" class="form-select">
-                                <option value="">— Select a doctor —</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="apt-date">Preferred Date</label>
-                            <input type="date" id="apt-date" class="form-input" />
-                        </div>
-
-                        <button class="btn-primary w-full justify-center" id="book-btn">
-                            Confirm Appointment
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            <!-- Confirmation Message -->
+            <div id="confirmation-wrapper" class="hidden mb-4">
+                <div class="confirmation-card">
+                    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+                        <div style="width:36px; height:36px; background:rgba(255,255,255,0.15);
+                                    border-radius:50%; display:flex; align-items:center;
+                                    justify-content:center; flex-shrink:0;">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="2.5" stroke="currentColor" width="18" height="18"
+                                style="color:#fff;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                             </svg>
-                        </button>
-
+                        </div>
+                        <p class="ref-number" style="font-size:1rem;">
+                            Appointment Confirmed! 🐾
+                        </p>
                     </div>
+                    <p id="confirmation-message"
+                        style="font-size:0.85rem; opacity:0.85; line-height:1.6;"></p>
                 </div>
             </div>
 
-            <!-- Right: Confirmation + Appointments List -->
-            <div style="align-self: start;">
-                <!-- Confirmation Card (hidden until booking) -->
-                <div id="confirmation-wrapper" class="hidden mb-6">
-                    <div class="confirmation-card">
-                        <p class="ref-number mb-1">Booking Confirmation</p>
-                        <p class="text-2xl font-bold mb-4" id="conf-ref"></p>
-
-                        <div id="confirmation-rows"></div>
-
-                        <div class="mt-4 pt-4"
-                                style="border-top:1px solid rgba(255,255,255,0.15);">
-                            <button class="btn-primary w-full justify-center"
-                                    id="cancel-btn"
-                                    style="background:rgba(255,255,255,0.15);">
-                                Cancel This Appointment
-                            </button>
-                        </div>
+            <!-- Form Card -->
+            <div class="card p-5">
+                <div class="grid gap-3">
+                    <div class="form-group">
+                        <label class="form-label" for="owner-name">Owner's Name</label>
+                        <input type="text" id="owner-name" class="form-input"
+                                placeholder="e.g. Juan dela Cruz" />
                     </div>
-                </div>
-
-                <!-- All Appointments List -->
-                <div class="card p-5">
-                    <h3 class="font-bold text-lg mb-4"
-                        style="font-family:'Poppins',sans-serif;">
-                        Session Appointments
-                        <span class="text-sm font-normal ml-1"
-                                style="color:var(--clr-text-light);"
-                                id="apt-count-label"></span>
-                    </h3>
-                    <div id="appointments-list">
-                        <div class="empty-state">
-                            <div class="empty-state-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-12" style="color:var(--clr-text-light);">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
-                                </svg>
-                            </div>
-                            <p>No appointments booked yet.</p>
-                        </div>
+                    <div class="form-group">
+                        <label class="form-label" for="pet-name">Pet's Name</label>
+                        <input type="text" id="pet-name" class="form-input"
+                                placeholder="e.g. Buddy" />
                     </div>
+                    <div class="form-group">
+                        <label class="form-label" for="service-select">Service</label>
+                        <select id="service-select" class="form-select">
+                            <option value="">— Select a service —</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="doctor-select">Doctor</label>
+                        <select id="doctor-select" class="form-select">
+                            <option value="">— Select a doctor —</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="apt-date">Preferred Date</label>
+                        <input type="date" id="apt-date" class="form-input" />
+                    </div>
+                    <button class="btn-primary w-full justify-center" id="book-btn">
+                        Confirm Appointment
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </button>
                 </div>
-
             </div>
         </div>
     </div>
@@ -651,168 +625,65 @@ SCRIPTS — load data files first, then features, then init
     // ----------------------------------------------------------
     // 5. APPOINTMENT FORM — populate selects + booking logic
     // ----------------------------------------------------------
-    const serviceSelect = document.getElementById("service-select");
-    const doctorSelect  = document.getElementById("doctor-select");
-    
-    // Populate service dropdown from SERVICES array
+    const serviceSelect  = document.getElementById("service-select");
+    const doctorSelect   = document.getElementById("doctor-select");
+    const aptDate        = document.getElementById("apt-date");
+    const bookBtn        = document.getElementById("book-btn");
+    const formErrors     = document.getElementById("form-errors");
+    const errorList      = document.getElementById("error-list");
+    const confirmWrapper = document.getElementById("confirmation-wrapper");
+    const confirmMsg     = document.getElementById("confirmation-message");
+
     SERVICES.forEach((svc) => {
         const opt = document.createElement("option");
         opt.value = svc.name;
         opt.textContent = svc.name;
         serviceSelect.appendChild(opt);
     });
-    
-    // Populate doctor dropdown from ALL_DOCTORS array
+
     ALL_DOCTORS.forEach((doc) => {
         const opt = document.createElement("option");
         opt.value = doc.name;
         opt.textContent = doc.name;
         doctorSelect.appendChild(opt);
     });
-    
-    // Set min date to today
-    const aptDate = document.getElementById("apt-date");
+
     aptDate.min = new Date().toISOString().split("T")[0];
-    
-    // Book button handler
-    const bookBtn = document.getElementById("book-btn");
-    const formErrors = document.getElementById("form-errors");
-    const errorList  = document.getElementById("error-list");
-    const confirmWrapper = document.getElementById("confirmation-wrapper");
-    const confRef        = document.getElementById("conf-ref");
-    const confirmRows    = document.getElementById("confirmation-rows");
-    const cancelBtn      = document.getElementById("cancel-btn");
-    const aptCountLabel  = document.getElementById("apt-count-label");
-    const appointmentsList = document.getElementById("appointments-list");
-    
-    let lastBookedId = null;
-    
-    // Arrow function: renders the appointments list below the form
-    const renderAppointmentsList = () => {
-        const all = getAllAppointments();
-        aptCountLabel.textContent = `(${all.length})`;
-        
-        if (all.length === 0) {
-            appointmentsList.innerHTML = `
-                <div class="empty-state">
-                    <div class="empty-state-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-12" style="color:var(--clr-text-light);">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
-                        </svg>
-                    </div>
-                    <p>No appointments booked yet.</p>
-                </div>`;
-            return;
-        }
-        
-        appointmentsList.innerHTML = "";
-        [...all].reverse().forEach((apt) => {
-            const item = document.createElement("div");
-            item.className = "card p-4 mb-3";
-            item.innerHTML = `
-                <div class="flex justify-between items-start">
-                    <div>
-                        <p class="font-semibold text-sm"
-                            style="font-family:'Poppins',sans-serif;">
-                            ${apt.petName}
-                                <span class="text-xs font-normal ml-1"
-                                        style="color:var(--clr-text-light);">
-                                    · ${apt.ownerName}
-                                </span>
-                        </p>
-                        <p class="text-xs mt-0.5"
-                            style="color:var(--clr-text-mid);">
-                            ${apt.service} · ${apt.doctor}
-                        </p>
-                        <p class="text-xs mt-0.5"
-                            style="color:var(--clr-text-light);">
-                            ${formatDate(apt.date)}
-                        </p>
-                    </div>
-                    <span class="status-badge ${apt.status.toLowerCase()}">
-                        ${apt.status}
-                    </span>
-                </div>
-            `;
-            appointmentsList.appendChild(item);
-        });
-    };
-    
+
     bookBtn.addEventListener("click", () => {
         const name    = document.getElementById("owner-name").value;
         const petName = document.getElementById("pet-name").value;
         const service = serviceSelect.value;
         const doctor  = doctorSelect.value;
         const date    = aptDate.value;
-        
+
         const result = bookAppointment(name, petName, service, date, doctor);
-        
+
         if (!result.success) {
-            // Show errors
             formErrors.classList.remove("hidden");
-            errorList.innerHTML = result.errors
-            .map((e) => `<li>${e}</li>`)
-            .join("");
+            errorList.innerHTML = result.errors.map((e) => `<li>${e}</li>`).join("");
             confirmWrapper.classList.add("hidden");
             return;
         }
-        
-        // Hide errors, show confirmation
+
         formErrors.classList.add("hidden");
-        
         const apt = result.appointment;
-        lastBookedId = apt.id;
-        
-        confRef.textContent = apt.id;
-        
-        const rows = [
-        { label: "Owner",   value: apt.ownerName },
-        { label: "Pet",     value: apt.petName },
-        { label: "Service", value: apt.service },
-        { label: "Doctor",  value: apt.doctor },
-        { label: "Date",    value: formatDate(apt.date) },
-        { label: "Status",  value: `<span class="status-badge confirmed">${apt.status}</span>` },
-        ];
-        
-        confirmRows.innerHTML = rows
-        .map(
-        ({ label, value }) => `
-            <div class="confirmation-row">
-                <span class="label">${label}</span>
-                <span class="value">${value}</span>
-            </div>`
-        )
-        .join("");
-        
+
+        confirmMsg.innerHTML = `
+            Your schedule for <strong>${apt.petName}</strong> has been confirmed!
+            See you on <strong>${formatDate(apt.date)}</strong> for
+            <strong>${apt.service}</strong> with <strong>${apt.doctor}</strong>.
+        `;
+
         confirmWrapper.classList.remove("hidden");
         confirmWrapper.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        
-        // Reset form
+
         document.getElementById("owner-name").value = "";
         document.getElementById("pet-name").value   = "";
         serviceSelect.value = "";
         doctorSelect.value  = "";
         aptDate.value       = "";
-        
-        renderAppointmentsList();
     });
-    
-    // Cancel button handler
-    cancelBtn.addEventListener("click", () => {
-        if (!lastBookedId) return;
-        
-        const result = cancelAppointment(lastBookedId);
-        if (result.success) {
-            // Update status badge in confirmation card
-            const statusSpan = confirmRows.querySelector(".status-badge");
-            if (statusSpan) {
-                statusSpan.className = "status-badge cancelled";
-                statusSpan.textContent = "Cancelled";
-            }
-            renderAppointmentsList();
-        }
-    });
-    
     
     // ----------------------------------------------------------
     // 6. CONTACT SECTION — from config.js
