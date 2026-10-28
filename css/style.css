@@ -597,13 +597,21 @@ h5 {
    ============================================================ */
 .empty-state {
     text-align: center;
-    padding: 3rem 1rem;
+    padding: 1.5rem 1rem;  /* ← reduce from 3rem */
     color: var(--clr-text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
 }
 
 .empty-state-icon {
     font-size: 3.5rem;
-    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0;  /* ← remove bottom margin, gap handles it */
 }
 
 .empty-state p {
@@ -736,3 +744,14 @@ h5 {
     justify-content: center;
     color: var(--clr-green-dark);
 }
+
+
+/* ============================================================
+    APPOINTMENT FORM — compact version
+   ============================================================ */
+.form-input,
+.form-select {
+    padding: 0.55rem 1rem;   /* ← reduce from 0.75rem */
+    font-size: 0.85rem;      /* ← slightly smaller text */
+}
+
