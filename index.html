@@ -309,34 +309,63 @@ CONTACT SECTION
         <div class="text-center mb-10">
             <p class="section-label">Get In Touch</p>
             <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle mx-auto">
+                We're always here when you need us most.
+            </p>
         </div>
-        
-        <div class="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-            
-            <div class="card p-6 text-center">
-                <div class="text-4xl mb-3">📍</div>
-                <h4 class="font-bold mb-1"
-                style="font-family:'Poppins',sans-serif;">Address</h4>
+
+        <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+
+            <!-- Address -->
+            <div class="card p-6 text-center flex flex-col items-center">
+                <div class="contact-icon-wrapper mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                    </svg>
+                </div>
+                <h4 class="font-bold mb-2"
+                    style="font-family:'Poppins',sans-serif;">Address</h4>
                 <p class="text-sm" style="color:var(--clr-text-mid);"
-                id="contact-address"></p>
+                   id="contact-address"></p>
+                <a href="https://maps.google.com/?q=Furever+Friends+Emergency+Animal+Hospital"
+                   target="_blank"
+                   class="text-xs mt-3 font-semibold"
+                   style="color:var(--clr-green-dark);">
+                   View on Google Maps →
+                </a>
             </div>
-            
-            <div class="card p-6 text-center">
-                <div class="text-4xl mb-3">📞</div>
-                <h4 class="font-bold mb-1"
-                style="font-family:'Poppins',sans-serif;">Phone</h4>
+
+            <!-- Phone -->
+            <div class="card p-6 text-center flex flex-col items-center">
+                <div class="contact-icon-wrapper mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                    </svg>
+                </div>
+                <h4 class="font-bold mb-2"
+                    style="font-family:'Poppins',sans-serif;">Phone</h4>
                 <p class="text-sm" style="color:var(--clr-text-mid);"
-                id="contact-phone"></p>
+                   id="contact-phone"></p>
+                <a href="tel:09224301775"
+                   class="text-xs mt-3 font-semibold"
+                   style="color:var(--clr-green-dark);">
+                   Call Now →
+                </a>
             </div>
-            
-            <div class="card p-6 text-center">
-                <div class="text-4xl mb-3">⏰</div>
-                <h4 class="font-bold mb-1"
-                style="font-family:'Poppins',sans-serif;">Hours</h4>
-                <p class="text-sm" style="color:var(--clr-text-mid);"
-                id="contact-hours"></p>
+
+            <!-- Hours -->
+            <div class="card p-6 text-center flex flex-col items-center">
+                <div class="contact-icon-wrapper mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </div>
+                <h4 class="font-bold mb-3"
+                    style="font-family:'Poppins',sans-serif;">Hours</h4>
+                <div class="w-full text-sm" id="contact-hours"></div>
             </div>
-            
+
         </div>
     </div>
 </section>
@@ -438,10 +467,6 @@ SCRIPTS — load data files first, then features, then init
     // ----------------------------------------------------------
     // 2. HERO — populate from config.js variables
     // ----------------------------------------------------------
-    document.getElementById("address-display").textContent = ADDRESS;
-    document.getElementById("phone-display").textContent =
-    `${PHONE_PRIMARY} / ${PHONE_SECONDARY}`;
-    
     // Emergency tags from EMERGENCY_TAGS (new Array())
     const tagsContainer = document.getElementById("emergency-tags-container");
     EMERGENCY_TAGS.forEach((tag) => {
@@ -449,26 +474,6 @@ SCRIPTS — load data files first, then features, then init
         span.className = "emergency-tag";
         span.innerHTML = `<span class="dot"></span>${tag}`;
         tagsContainer.appendChild(span);
-    });
-    
-    // Operating hours from OPERATING_HOURS object
-    const hoursContainer = document.getElementById("hours-container");
-    const hoursData = [
-    { label: "Weekdays",  value: OPERATING_HOURS.weekdays },
-    { label: "Weekends",  value: OPERATING_HOURS.weekends },
-    { label: "Emergency", value: OPERATING_HOURS.emergency },
-    ];
-    
-    hoursData.forEach(({ label, value }) => {
-        const row = document.createElement("div");
-        row.className = "flex justify-between items-center py-2"
-        + " border-b border-gray-100";
-        row.innerHTML = `
-            <span class="text-sm" style="color:var(--clr-text-mid);">${label}</span>
-            <span class="font-semibold text-sm"
-                    style="color:var(--clr-green-dark);">${value}</span>
-        `;
-        hoursContainer.appendChild(row);
     });
     
     
@@ -806,13 +811,24 @@ SCRIPTS — load data files first, then features, then init
     // ----------------------------------------------------------
     // 6. CONTACT SECTION — from config.js
     // ----------------------------------------------------------
+    // AFTER
     document.getElementById("contact-address").textContent = ADDRESS;
-    document.getElementById("contact-phone").textContent =
-    `${PHONE_PRIMARY} / ${PHONE_SECONDARY}`;
-    document.getElementById("contact-hours").innerHTML =
-    `Weekdays: ${OPERATING_HOURS.weekdays}<br/>
-        Weekends: ${OPERATING_HOURS.weekends}<br/>
-        Emergency: ${OPERATING_HOURS.emergency}`;
+    document.getElementById("contact-phone").innerHTML =
+        `${PHONE_PRIMARY}<br/>${PHONE_SECONDARY}`;
+    document.getElementById("contact-hours").innerHTML = `
+        <div class="flex justify-between items-center py-2" style="border-bottom:1px solid #f3f4f6;">
+            <span style="color:var(--clr-text-mid);">Weekdays</span>
+            <span class="font-semibold whitespace-nowrap" style="color:var(--clr-green-dark);">${OPERATING_HOURS.weekdays}</span>
+        </div>
+        <div class="flex justify-between items-center py-2" style="border-bottom:1px solid #f3f4f6;">
+            <span style="color:var(--clr-text-mid);">Weekends</span>
+            <span class="font-semibold whitespace-nowrap" style="color:var(--clr-green-dark);">${OPERATING_HOURS.weekends}</span>
+        </div>
+        <div class="flex justify-between items-center py-2">
+            <span style="color:var(--clr-text-mid);">Emergency</span>
+            <span class="font-semibold whitespace-nowrap" style="color:#22c55e;">${OPERATING_HOURS.emergency}</span>
+        </div>
+    `;
     
     
     // ----------------------------------------------------------
