@@ -243,6 +243,8 @@ APPOINTMENT SECTION
                         <select id="apt-type" class="form-select">
                             <!-- Populated by JS from APPOINTMENT_TYPES (factory) -->
                         </select>
+                        <!-- SVG badge preview — <option> can't render SVG, so it shows here -->
+                        <div id="apt-type-preview" class="mt-2 flex items-center gap-2"></div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="owner-name">Owner's Name</label>
@@ -620,13 +622,33 @@ SCRIPTS — load data files first, then features, then init
 
     // Populate appointment type dropdown from APPOINTMENT_TYPES
     // These objects were created by the Factory Function with switch
-    const aptType = document.getElementById("apt-type");
+    const aptType        = document.getElementById("apt-type");
+    const aptTypePreview = document.getElementById("apt-type-preview");
+
+    // Options are plain text only (SVG can't render inside <option>)
     APPOINTMENT_TYPES.forEach((aptTypeObj) => {
         const opt = document.createElement("option");
         opt.value = aptTypeObj.type;
-        opt.textContent = `${aptTypeObj.badge} — ${aptTypeObj.waitTime} wait`;
+        opt.textContent = `${aptTypeObj.label} — ${aptTypeObj.waitTime} wait`;
         aptType.appendChild(opt);
     });
+
+    // The SVG badge is rendered outside the select with innerHTML
+    const renderAptTypePreview = () => {
+        const t = createAppointmentType(aptType.value);
+        aptTypePreview.innerHTML = `
+            <span style="
+                background:${t.color}; color:#fff;
+                font-size:0.7rem; font-weight:700;
+                padding:0.25rem 0.7rem; border-radius:999px;
+                display:inline-flex; align-items:center; gap:0.3rem;
+            ">${t.badge}</span>
+            <span class="text-xs" style="color:var(--clr-text-mid);">${t.description}</span>
+        `;
+    };
+
+    aptType.addEventListener("change", renderAptTypePreview);
+    renderAptTypePreview(); // initial render
 
     bookBtn.addEventListener("click", () => {
         const name    = document.getElementById("owner-name").value;
@@ -653,7 +675,7 @@ SCRIPTS — load data files first, then features, then init
 
         // Update confirmation card
         confirmMsg.innerHTML = `
-            Your <strong>${aptTypeObj.label}</strong> appointment for
+            Your <strong style="display:inline-flex; align-items:center; gap:0.3rem; vertical-align:middle;">${aptTypeObj.badge}</strong> appointment for
             <strong>${apt.petName}</strong> has been confirmed!
             See you on <strong>${formatDate(apt.date)}</strong> for
             <strong>${apt.service}</strong> with
@@ -677,7 +699,8 @@ SCRIPTS — load data files first, then features, then init
         serviceSelect.value = "";
         doctorSelect.value  = "";
         aptDate.value       = "";
-        aptType.value       = "";
+        aptType.selectedIndex = 0;
+        renderAptTypePreview();
     });
     
     // ----------------------------------------------------------

@@ -92,25 +92,20 @@ const NotificationService = (() => {
     function _createEl(message, type) {
         const el = document.createElement("div");
 
+        const icons = {
+            success: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>`,
+            error:   `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>`,
+            info:    `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" /></svg>`,
+        };
+
         const styles = {
-            success: {
-                bg:     "var(--clr-green-dark)",
-                border: "rgba(255,255,255,0.15)",
-                icon:   "✅",
-            },
-            error: {
-                bg:     "#dc2626",
-                border: "rgba(255,255,255,0.15)",
-                icon:   "❌",
-            },
-            info: {
-                bg:     "#2563eb",
-                border: "rgba(255,255,255,0.15)",
-                icon:   "ℹ️",
-            },
+            success: { bg: "var(--clr-green-dark)", border: "rgba(255,255,255,0.15)" },
+            error:   { bg: "#dc2626",               border: "rgba(255,255,255,0.15)" },
+            info:    { bg: "#2563eb",               border: "rgba(255,255,255,0.15)" },
         };
 
         const s = styles[type] || styles.info;
+        const icon = icons[type] || icons.info;
 
         el.style.cssText = `
             position: fixed;
@@ -133,7 +128,7 @@ const NotificationService = (() => {
         `;
 
         el.innerHTML = `
-            <span style="font-size:1rem; flex-shrink:0;">${s.icon}</span>
+            <span style="flex-shrink:0; margin-top:0.1rem;">${icon}</span>
             <span>${message}</span>
         `;
 
