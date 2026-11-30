@@ -239,6 +239,12 @@ APPOINTMENT SECTION
             <div class="card p-5">
                 <div class="grid gap-3">
                     <div class="form-group">
+                        <label class="form-label" for="apt-type">Appointment Type</label>
+                        <select id="apt-type" class="form-select">
+                            <!-- Populated by JS from APPOINTMENT_TYPES (factory) -->
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <label class="form-label" for="owner-name">Owner's Name</label>
                         <input type="text" id="owner-name" class="form-input"
                                 placeholder="e.g. Juan dela Cruz" />
@@ -404,6 +410,8 @@ SCRIPTS — load data files first, then features, then init
 <script src="js/data/services.js"></script>
 <script src="js/features/appointment.js"></script>
 <script src="js/features/search.js"></script>
+<script src="js/patterns/factory.js"></script>    
+<script src="js/patterns/singleton.js"></script> 
 
 <script>
     // ==========================================================
@@ -543,7 +551,7 @@ SCRIPTS — load data files first, then features, then init
     const doctorLabel  = document.getElementById("doctor-result-label");
     const searchInput  = document.getElementById("doctor-search");
     
-    // Arrow function: renders doctor cards
+    // Arrow function: renders doctor cards using DoctorCardFactory
     const renderDoctors = (list) => {
         doctorsGrid.innerHTML = "";
 
@@ -563,48 +571,8 @@ SCRIPTS — load data files first, then features, then init
         const query = lastSearchQuery;
 
         list.forEach((doc) => {
-            const card = document.createElement("div");
-            card.className = "card animate-fade-in-up flex flex-col";
-
-            const availStr = typeof doc.getAvailability === "function"
-                ? doc.getAvailability()
-                : doc.available.join(", ");
-
-            card.innerHTML = `
-                <!-- Image — takes up top portion of card -->
-                <div class="service-card-img-wrapper">
-                    <img
-                        src="${doc.image}"
-                        alt="${doc.name}"
-                        class="service-card-img"
-                        onerror="this.parentElement.innerHTML='<div class=\'service-card-img-placeholder\'>🐾</div>'"
-                    />
-                </div>
-
-                <!-- Content -->
-                <div class="p-4 flex flex-col" style="flex:1;">
-                    <p class="text-xs font-bold mb-1"
-                    style="color:var(--clr-amber-dark);">
-                    ${highlightMatch(doc.role, query)}
-                    </p>
-                    <h3 class="font-bold mb-2"
-                        style="font-family:'Poppins',sans-serif; font-size:0.95rem;">
-                        ${highlightMatch(doc.name, query)}
-                    </h3>
-                    <p class="text-xs mb-3" style="color:var(--clr-text-mid); flex:1;">
-                        ${doc.bio}
-                    </p>
-
-                    <!-- Bottom row — always stays at the bottom -->
-                    <div class="flex items-center justify-between mt-auto pt-3"
-                        style="border-top:1px solid #f3f4f6;">
-                        <span class="availability-tag">${doc.experience}</span>
-                        <span class="text-xs" style="color:var(--clr-text-light);">
-                            📅 ${availStr.split(",")[0]}…
-                        </span>
-                    </div>
-                </div>
-            `;
+            // Class-Based Factory — creates the card for us
+            const card = DoctorCardFactory.create(doc, query);
             doctorsGrid.appendChild(card);
         });
 
@@ -650,12 +618,23 @@ SCRIPTS — load data files first, then features, then init
 
     aptDate.min = new Date().toISOString().split("T")[0];
 
+    // Populate appointment type dropdown from APPOINTMENT_TYPES
+    // These objects were created by the Factory Function with switch
+    const aptType = document.getElementById("apt-type");
+    APPOINTMENT_TYPES.forEach((aptTypeObj) => {
+        const opt = document.createElement("option");
+        opt.value = aptTypeObj.type;
+        opt.textContent = `${aptTypeObj.badge} — ${aptTypeObj.waitTime} wait`;
+        aptType.appendChild(opt);
+    });
+
     bookBtn.addEventListener("click", () => {
         const name    = document.getElementById("owner-name").value;
         const petName = document.getElementById("pet-name").value;
         const service = serviceSelect.value;
         const doctor  = doctorSelect.value;
         const date    = aptDate.value;
+        const type    = aptType.value;
 
         const result = bookAppointment(name, petName, service, date, doctor);
 
@@ -667,22 +646,38 @@ SCRIPTS — load data files first, then features, then init
         }
 
         formErrors.classList.add("hidden");
-        const apt = result.appointment;
+        const apt        = result.appointment;
 
+        // Factory Function with switch — get the appointment type object
+        const aptTypeObj = createAppointmentType(type);
+
+        // Update confirmation card
         confirmMsg.innerHTML = `
-            Your schedule for <strong>${apt.petName}</strong> has been confirmed!
+            Your <strong>${aptTypeObj.label}</strong> appointment for
+            <strong>${apt.petName}</strong> has been confirmed!
             See you on <strong>${formatDate(apt.date)}</strong> for
-            <strong>${apt.service}</strong> with <strong>${apt.doctor}</strong>.
+            <strong>${apt.service}</strong> with
+            <strong>${apt.doctor}</strong>. 🐾
         `;
-
         confirmWrapper.classList.remove("hidden");
         confirmWrapper.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        // Module Singleton — show a toast notification
+        NotificationService.show(
+            `Booking confirmed for ${apt.petName} on ${formatDate(apt.date)}!`,
+            "success"
+        );
+
+        // HospitalConfig Singleton — log to console as proof
+        console.log("Booked at:", hospitalConfig.name);
+        console.log("Contact:", hospitalConfig.getContactInfo());
 
         document.getElementById("owner-name").value = "";
         document.getElementById("pet-name").value   = "";
         serviceSelect.value = "";
         doctorSelect.value  = "";
         aptDate.value       = "";
+        aptType.value       = "";
     });
     
     // ----------------------------------------------------------
